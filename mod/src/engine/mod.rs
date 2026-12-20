@@ -20,7 +20,7 @@
 //!   sets `allow_lowering = true`: containers trim a stack to the item's limit
 //!   when they set it, and the rest of the stack would be gone.
 
-use serde_json::{Map, Value};
+use mod_api::serde_json::{self, Map, Value};
 use std::{
     collections::{BTreeMap, HashSet},
     fs,
@@ -34,10 +34,7 @@ pub const MAX_DAMAGE: &str = "minecraft:max_damage";
 pub const MAX_SIZE: i64 = 99;
 pub const CONFIG_FILE: &str = "stackoptimized.toml";
 pub const LEDGER_FILE: &str = "stackoptimized-applied.json";
-pub const DEFAULT_CONFIG: &str = include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/data/stackoptimized.toml"
-));
+pub const DEFAULT_CONFIG: &str = tables::CONFIG;
 const LOG: &str = "[StackOptimized]";
 /// Horizon's logger keeps only targets starting with `horizon` (plus errors).
 const TARGET: &str = "horizon::stackoptimized";
@@ -369,7 +366,7 @@ impl Ledger {
             let tmp = path.with_extension("json.tmp");
             let result = fs::write(&tmp, json).and_then(|()| fs::rename(&tmp, path));
             if let Err(e) = result {
-                log::warn!(target: TARGET, "{LOG} could not save {}: {e}", path.display());
+                eprintln!("{LOG} could not save {}: {e}", path.display());
             }
         }
     }
@@ -397,12 +394,10 @@ pub struct StackOptimized {
 impl StackOptimized {
     pub fn new(rules: Rules, ledger: Ledger) -> StackOptimized {
         for warning in &rules.warnings {
-            log::warn!(target: TARGET, "{LOG} {warning}");
+            eprintln!("{LOG} {warning}");
         }
         if rules.print_table {
-            log::info!(
-                target: TARGET,
-                "{LOG} groups: {:?}, items: {:?}, allow_lowering: {}",
+            eprintln!("{LOG} groups: {:?}, items: {:?}, allow_lowering: {}",
                 rules
                     .groups
                     .iter()
@@ -430,7 +425,7 @@ impl StackOptimized {
             Ok(text) => text,
             Err(_) => {
                 if let Err(e) = fs::write(&config, DEFAULT_CONFIG) {
-                    log::warn!(target: TARGET, "{LOG} could not write {}: {e}", config.display());
+                    eprintln!("{LOG} could not write {}: {e}", config.display());
                 }
                 DEFAULT_CONFIG.to_owned()
             }
@@ -470,10 +465,10 @@ impl StackOptimized {
             && logged.insert(item.to_owned())
         {
             if let Some(note) = &decision.note {
-                log::warn!(target: TARGET, "{LOG} {item}: {note}");
+                eprintln!("{LOG} {item}: {note}");
             }
             if let Some(size) = decision.set {
-                log::info!(target: TARGET, "{LOG} {item}: max stack size {size}");
+                eprintln!("{LOG} {item}: max stack size {size}");
             }
         }
     }
@@ -497,8 +492,37 @@ pub fn modify_default_components(item: &str, components: &mut Map<String, Value>
     get().apply(item, components);
 }
 
+mod tables;
 pub mod edit;
 pub mod gui;
+pub mod i18n;
+
+/// What players read, in en/uk/ru (`data/i18n.tsv`): the mod writes English, each player
+/// reads their client's language.
+pub static TR: i18n::Tr = i18n::Tr::new(i18n::Lang::En, tables::I18N.as_bytes());
+
 
 #[cfg(test)]
-mod tests;
+mod i18n_table {
+    use super::i18n::Lang::{Ru, Uk};
+
+    #[test]
+    fn the_table_is_clean() {
+        let t = super::TR.table();
+        assert!(t.bad.is_empty(), "{:?}", t.bad);
+        assert!(t.missing(Uk).is_empty());
+        assert!(t.missing(Ru).is_empty());
+    }
+
+    #[test]
+    fn lines() {
+        let tr = |l, s| super::TR.tr(l, s);
+        assert_eq!(
+            tr(Uk, "minecraft:potion: now 1, after a server restart 1 (this item can't stack higher: dupes or lost items)"),
+            "minecraft:potion: зараз 1, після перезапуску сервера 1 (цей предмет не можна складати більше: дюпи або втрачені предмети)"
+        );
+        assert_eq!(tr(Uk, "minecraft:stone: now 64, after a server restart 99"), "minecraft:stone: зараз 64, після перезапуску сервера 99");
+        assert_eq!(tr(Ru, "Now: vanilla"), "Сейчас: ванильный");
+        assert_eq!(tr(Uk, "Beds: after a server restart 16"), "Ліжка: після перезапуску сервера 16");
+    }
+}
