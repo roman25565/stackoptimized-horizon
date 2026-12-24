@@ -1,6 +1,6 @@
 # StackOptimized
 
-A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.3 in Rust), built for Horizon Nightly 2026-12-06 (`11cd443`), mod API 0.2. Mod id: `stackoptimized`, version 2.2.0.
+A native mod for [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.4.1 in Rust), built against Horizon `fe2aeab` using only the mod API, so it fits later builds (checked on Nightly 2026-12-24, `ee172b7`), mod API 0.2. Mod id: `stackoptimized`, version 2.2.1.
 
 Sets the maximum stack size of any item or group of items, as a server owner chooses (`config/stackoptimized.toml`, `/stackgui`, `/setmaxstacksize`). A Horizon port of the idea of the Spigot plugin StackOptimized; new code, nothing of the plugin is copied.
 
@@ -23,10 +23,10 @@ MIT licensed.
 
 ## Install
 
-From the release page: put `stackoptimized-2.2.0.hmod` in your instance's `horizon-native-mods` folder, enable it in `horizon-mods.txt` (`mod.stackoptimized:true`) and build with the Horizon Launcher:
+From the release page: put `stackoptimized-2.2.1.hmod` in your instance's `horizon-native-mods` folder, enable it in `horizon-mods.txt` (`mod.stackoptimized:true`) and build with the Horizon Launcher:
 
 ```sh
-horizon-launcher native-build --instance <instance> --version nightly-2026-12-06-11cd443 --trust-native-code
+horizon-launcher native-build --instance <instance> --version nightly-2026-12-24-ee172b7 --trust-native-code
 ```
 
 Native mods run unsandboxed, with your account's permissions: read the source first.

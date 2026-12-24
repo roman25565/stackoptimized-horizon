@@ -11,7 +11,7 @@ pub const TITLE: &str = "StackOptimized (after restart)";
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Target {
     Group(Group),
-    Item(String),
+    ItemId(String),
 }
 
 /// One slot of the menu.
@@ -129,7 +129,7 @@ impl StackOptimized {
             }
             lore.extend(HELP.map(|h| (h.to_owned(), "dark_gray")));
             cells.push(Cell {
-                target: Target::Item(item.clone()),
+                target: Target::ItemId(item.clone()),
                 icon: item.clone(),
                 title: item.clone(),
                 lore,
@@ -147,7 +147,7 @@ impl StackOptimized {
             Click::Change(d) => Some(d),
         };
         match target {
-            Target::Item(item) => {
+            Target::ItemId(item) => {
                 let current = self
                     .pending()?
                     .items

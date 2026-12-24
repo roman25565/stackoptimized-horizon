@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "made_for": "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be",
+  "made_for": "fe2aeab55844548807f4d4569ef6d4eae54906b1",
   "entries": [
     {
       "id": "assoc:item::item_stack::Component::Value",
@@ -127,6 +127,10 @@
       "hash": "a35157ce66e09698aa387960576e25ab"
     },
     {
+      "id": "handle:LivingRef::player",
+      "hash": "8e53331164250cadaf18e77b91bb739d"
+    },
+    {
       "id": "handle:PermissionLevel::level",
       "hash": "8015c3b33603a6590fd6541873dcbc5b"
     },
@@ -153,6 +157,10 @@
     {
       "id": "handle:PlayerRef::tell",
       "hash": "5b80f997ddb08181518db6974444fbc3"
+    },
+    {
+      "id": "handle:PlayerRef::title",
+      "hash": "a2083c386bf621cefa44d3910670f35b"
     },
     {
       "id": "handle:PlayerRef::uuid",
@@ -189,6 +197,10 @@
     {
       "id": "handle:command::CommandInvocation::new",
       "hash": "3646b15a960b24e7775b45a1f1374672"
+    },
+    {
+      "id": "handle:command::CommandInvocation::player",
+      "hash": "61f2178537dc617f2ac158e451554a1a"
     },
     {
       "id": "handle:command::CommandSource::permission",
@@ -241,6 +253,10 @@
     {
       "id": "handle:text::Text::new",
       "hash": "cfec9783240b723d6dcff395c39e5004"
+    },
+    {
+      "id": "handle:text::Text::plain",
+      "hash": "45d54a73343ee9769940cf72e70a377d"
     },
     {
       "id": "handle:text::Text::with_style",
@@ -569,10 +585,6 @@
       ]
     },
     {
-      "id": "type:ArmPose.Item",
-      "hash": "c73179f38decdb26e53b38cf7fac45be"
-    },
-    {
       "id": "type:Authority",
       "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
       "impls": [
@@ -743,10 +755,6 @@
       ]
     },
     {
-      "id": "type:DisplayKind.Item",
-      "hash": "5beb450f3008cbaa287734ed7d614f94"
-    },
-    {
       "id": "type:DisplayKind.Text",
       "hash": "5beb450f3008cbaa287734ed7d614f94"
     },
@@ -817,6 +825,7 @@
         "Debug",
         "Display",
         "Eq",
+        "Hash",
         "JavaKey",
         "Ord",
         "PartialEq",
@@ -835,19 +844,7 @@
         "Default",
         "PartialEq"
       ],
-      "built": "full",
-      "fields_hash": "0b88db767ca9a0ec5e658eb2db1e528a",
-      "fields": [
-        "id",
-        "template",
-        "max_stack_size",
-        "rarity",
-        "components",
-        "crafting_remainder",
-        "block",
-        "arm_pose"
-      ],
-      "built_at": "src/engine/gui.rs:132"
+      "built": "none"
     },
     {
       "id": "type:Item.components",
@@ -1193,10 +1190,6 @@
       "hash": "21530834aa9bf644f8bfc0b5b5890f96"
     },
     {
-      "id": "type:command::CommandArgumentValue.Item",
-      "hash": "c91b53f037198cb3a9cb03424e25870e"
-    },
-    {
       "id": "type:command::CommandArgumentValue.String",
       "hash": "cd497538b630223a2a38c93778a6dc05"
     },
@@ -1209,6 +1202,10 @@
         "PartialEq"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:command::CommandInvocation.entity",
+      "hash": "16746eca00997bab81a0845f1cb3270a"
     },
     {
       "id": "type:command::CommandInvocation.literals",
@@ -1379,10 +1376,6 @@
         "Debug",
         "PartialEq"
       ]
-    },
-    {
-      "id": "type:text::TextHover.Item",
-      "hash": "3e2084b81cac05edf890b70ceb3a130f"
     },
     {
       "id": "type:text::TextHover.Text",
