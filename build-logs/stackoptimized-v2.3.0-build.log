@@ -1,0 +1,52 @@
+# Build proof: stackoptimized 2.3.0
+date: 2026-12-25T10:28:59Z
+host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+launcher: horizon-launcher 0.2.125
+source: https://github.com/roman25565/stackoptimized-horizon at v2.3.0 (cdbc5a61eb751ea74dcdb6cd962bc2dda5b118bd)
+Note: switching to 'cdbc5a61eb751ea74dcdb6cd962bc2dda5b118bd'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+game = "26.4.1"
+horizon = "fe2aeab55844548807f4d4569ef6d4eae54906b1"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+--- cargo horizon-mod build (in mod/)
+SDK fe2aeab (build fe2aeab55844548807f4d4569ef6d4eae54906b1) in ./.horizon/sdk
+Built ./target/horizon-mod/stackoptimized.hmod
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+Built native library /home/horizon/proof/stackoptimized-2.3.0/src/mod/target/horizon-mod/native/fe2aeab55844/libstackoptimized.so
+Build log: ./target/horizon-mod/native/fe2aeab55844/build.log
+exit 0
+built   a54b89331c9296c3f007f060bb557260002688d3fa850f834c3829b1a51ded66
+release a54b89331c9296c3f007f060bb557260002688d3fa850f834c3829b1a51ded66 (stackoptimized-2.3.0.hmod)
+MATCH: the release file is byte for byte the package built from the tag
+--- cargo horizon-mod check <release file>
+stackoptimized 2.3.0 (native-mod, format native-1/fe2aeab55844548807f4d4569ef6d4eae54906b1/4b21053b491513f3991272cca1898e39889de06c, for 26.4.1)
+  90361 bytes, SHA-256 a54b89331c9296c3f007f060bb557260002688d3fa850f834c3829b1a51ded66, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+--- horizon-launcher native-build (client, nightly-2026-12-24-ee172b7, launcher 0.2.125)
+stackoptimized.hmod
+Registry dependencies are native code. Their build scripts and proc macros run during compilation, before the game starts.
+
+Build scripts: serde_core 1.0.230
+
+Proc macros: None
+Installing the build
+Your mods are built (took 6 s).
+native-ee172b7-b021f56037ad built and selected for its instance.
+exit 0
