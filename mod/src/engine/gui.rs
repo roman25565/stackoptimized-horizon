@@ -94,18 +94,12 @@ impl StackOptimized {
     pub fn cells(&self, pending: &Rules) -> Vec<Cell> {
         let mut cells = Vec::new();
         for g in Group::ALL {
-            let now = self.rules.groups.get(&g).copied();
-            let after = pending.groups.get(&g).copied();
+            let now = self.rules.groups.get(&g).copied().or(self.rules.all);
+            let after = pending.groups.get(&g).copied().or(pending.all);
             let mut lore = vec![
                 (format!("Now: {}", size_text(now)), "gray"),
                 (format!("After restart: {}", size_text(after)), "yellow"),
             ];
-            if g == Group::EnchantedBooks {
-                lore.push(("Blocked: the anvil takes the whole stack".into(), "red"));
-            }
-            if g == Group::Buckets {
-                lore.push(("Filled buckets are blocked (lost items)".into(), "red"));
-            }
             lore.extend(HELP.map(|h| (h.to_owned(), "dark_gray")));
             cells.push(Cell {
                 target: Target::Group(g),
@@ -159,13 +153,10 @@ impl StackOptimized {
                 self.set_item(item, size).map(Some)
             }
             Target::Group(g) => {
-                if *g == Group::EnchantedBooks && delta.is_some() {
-                    return Err("enchanted books don't stack: the anvil takes the whole stack".into());
-                }
                 let base = self.seen(g.icon()).map_or(1, |s| s.vanilla);
                 let after = self.edit(|rules| match delta {
                     Some(d) => {
-                        let current = rules.groups.get(g).copied().unwrap_or(base);
+                        let current = rules.groups.get(g).copied().or(rules.all).unwrap_or(base);
                         let n = (current + d).clamp(1, MAX_SIZE);
                         rules.groups.insert(*g, n);
                         Ok(Some(n))

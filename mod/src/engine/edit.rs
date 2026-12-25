@@ -26,13 +26,16 @@ impl Rules {
         let mut out = String::from(
             "# StackOptimized for Horizon. /stackgui and /setmaxstacksize edit this file;\n\
              # you can edit it by hand too. New values apply after a server restart.\n\
-             # Size: a number 1..99 or \"default\". Filled buckets, bundles, enchanted books\n\
-             # and items with durability are never raised (dupes or lost items).\n\
+             # Size: a number 1..99 or \"default\". \"default\" follows all_items;\n\
+             # all_items = \"default\" is the vanilla size. durability_items: tools, weapons, armor.\n\
+             # Every player's game needs the same values.\n\
              # allow_lowering = true allows smaller stacks (back up the world first).\n\n\
              [settings]\n",
         );
         out += &format!("print_table = {}\n", self.print_table);
-        out += &format!("allow_lowering = {}\n\n[groups]\n", self.allow_lowering);
+        out += &format!("allow_lowering = {}\n", self.allow_lowering);
+        out += &format!("all_items = {}\n", size_value(self.all));
+        out += &format!("durability_items = {}\n\n[groups]\n", self.durability);
         for g in Group::ALL {
             out += &format!(
                 "{} = {}\n",
@@ -118,7 +121,7 @@ impl StackOptimized {
         let wanted = rules.wanted(item).unwrap_or(seen.vanilla);
         let why = (size != wanted).then(|| {
             if wanted > size {
-                match blocked(item, &components) {
+                match blocked(item, &components, rules.durability) {
                     Some(_) => "this item can't stack higher: dupes or lost items".to_owned(),
                     None => format!("no more than {MAX_SIZE}"),
                 }
@@ -146,7 +149,7 @@ impl StackOptimized {
                 components.insert(MAX_DAMAGE.into(), 1.into());
             }
             if n > seen.vanilla
-                && let Some(why) = blocked(item, &components)
+                && let Some(why) = blocked(item, &components, self.rules.durability)
             {
                 return Err(format!(
                     "{item} can't stack higher than {}: {why}",

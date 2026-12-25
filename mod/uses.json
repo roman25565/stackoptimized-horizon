@@ -11,6 +11,18 @@
       "hash": "2d511d9adee14cb3f84921d93b664c15"
     },
     {
+      "id": "fn:profiling::guard",
+      "hash": "3177526825a8510b692d7d8c569dc11f"
+    },
+    {
+      "id": "handle:AnvilUpdateEdits::new",
+      "hash": "26121d101a25c78a025d704af3dff5ca"
+    },
+    {
+      "id": "handle:AnvilUpdateInputs::new",
+      "hash": "3ef0e7bffd719bbe38a379675059767d"
+    },
+    {
       "id": "handle:BlockEntityRef::kind",
       "hash": "e9869bf1fe235b886b9add0e788b8911"
     },
@@ -29,6 +41,10 @@
     {
       "id": "handle:BlockEntityTypeKey::id",
       "hash": "838f3895ddc76bccb203066834869592"
+    },
+    {
+      "id": "handle:BlockHit::new",
+      "hash": "aeb0cdddd2e7fcc99f65831edb0555cd"
     },
     {
       "id": "handle:Command::new",
@@ -115,6 +131,22 @@
       "hash": "243ae413f163c597d8f150188027b933"
     },
     {
+      "id": "handle:LevelDimension::key",
+      "hash": "8d45247013cf9c9fed7586afe84536a0"
+    },
+    {
+      "id": "handle:LevelKey::id",
+      "hash": "1bc690e5ba73208a1627f4beb55f1852"
+    },
+    {
+      "id": "handle:LevelKey::parse",
+      "hash": "3473fb9ad9fd01d204b94010dab16578"
+    },
+    {
+      "id": "handle:LevelKey::path",
+      "hash": "8ac42e592b97d94e50b93546c0bc3668"
+    },
+    {
       "id": "handle:LivingRef::entity",
       "hash": "dced0582a4cfcf0538b8424603a589c0"
     },
@@ -131,16 +163,52 @@
       "hash": "8e53331164250cadaf18e77b91bb739d"
     },
     {
+      "id": "handle:LivingRef::used_item_hand",
+      "hash": "bf013c2493eb8274cbadbc0473d83271"
+    },
+    {
+      "id": "handle:MenuRef::carried",
+      "hash": "aa8dc9a2a49146ab39c5b2ee8db18a9a"
+    },
+    {
+      "id": "handle:MenuRef::click",
+      "hash": "159b69d6e1245c10b1347078b6d26326"
+    },
+    {
+      "id": "handle:MenuRef::kind",
+      "hash": "7056908ccefecdffb8f87b2eade9bb0d"
+    },
+    {
+      "id": "handle:MenuRef::slot",
+      "hash": "b8a1a7f976aeba6e135c35dae7bff66e"
+    },
+    {
       "id": "handle:PermissionLevel::level",
       "hash": "8015c3b33603a6590fd6541873dcbc5b"
+    },
+    {
+      "id": "handle:PlayerRef::action_bar",
+      "hash": "5d77960902fb2775b4545f216a46ac1e"
+    },
+    {
+      "id": "handle:PlayerRef::anvil_update",
+      "hash": "a0a276fcbc0da6546fec98764dfd40fe"
     },
     {
       "id": "handle:PlayerRef::entity",
       "hash": "4496ceffbfa2911daa23e6d4fcd769f8"
     },
     {
+      "id": "handle:PlayerRef::give_stack",
+      "hash": "0e7f75d4793ff853b9903151c05da776"
+    },
+    {
       "id": "handle:PlayerRef::inventory_slots",
       "hash": "b84906dee50a16b75b1bbd50e6a6088f"
+    },
+    {
+      "id": "handle:PlayerRef::is_creative",
+      "hash": "54b64accec8a2cb4b5a47b81c6313052"
     },
     {
       "id": "handle:PlayerRef::level",
@@ -155,12 +223,24 @@
       "hash": "39206749a2ab75cc4ad65757d4463f6a"
     },
     {
+      "id": "handle:PlayerRef::selected_slot",
+      "hash": "dc2787cd9a56a0cdb69cf7adb4adf97f"
+    },
+    {
+      "id": "handle:PlayerRef::set_inventory_slot",
+      "hash": "1d51b5aa0c90dbcc6c134694c57f618e"
+    },
+    {
       "id": "handle:PlayerRef::tell",
       "hash": "5b80f997ddb08181518db6974444fbc3"
     },
     {
       "id": "handle:PlayerRef::title",
       "hash": "a2083c386bf621cefa44d3910670f35b"
+    },
+    {
+      "id": "handle:PlayerRef::update_inventory_slot",
+      "hash": "a53ad832e93dd6170eff344ecffca9de"
     },
     {
       "id": "handle:PlayerRef::uuid",
@@ -181,6 +261,10 @@
     {
       "id": "handle:TickId::get",
       "hash": "4e6774099946c004010a8705c89e1629"
+    },
+    {
+      "id": "handle:TriState::or",
+      "hash": "d401278f0af44be444f97f704ccba4c8"
     },
     {
       "id": "handle:WorldEpoch::get",
@@ -215,8 +299,16 @@
       "hash": "44a5eeef4eb43254daba1f039a9538ef"
     },
     {
+      "id": "handle:item::item_stack::ItemStack::damage",
+      "hash": "5c0a7fc01207aa79edfc80ccbe49eb5d"
+    },
+    {
       "id": "handle:item::item_stack::ItemStack::get",
       "hash": "536fcedec24fe86411ac41887cbf61a9"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::is_stackable_with",
+      "hash": "f25e7e61b22baab3935d99f625978fc2"
     },
     {
       "id": "handle:item::item_stack::ItemStack::item",
@@ -235,8 +327,16 @@
       "hash": "571b95c5174eb19f46c96e91ac20dccd"
     },
     {
+      "id": "handle:item::item_stack::ItemStack::same_item",
+      "hash": "d98eda0a1b978978007cf3d41df7e91c"
+    },
+    {
       "id": "handle:item::item_stack::ItemStack::set",
       "hash": "453f3a19f7d3937448011acf483a6e07"
+    },
+    {
+      "id": "handle:item::item_stack::ItemStack::set_count",
+      "hash": "cd9791d04d920f835b8e3c56eb34cc9d"
     },
     {
       "id": "handle:item::item_stack::ItemStack::set_display",
@@ -245,6 +345,18 @@
     {
       "id": "handle:item::item_stack::ItemStack::split",
       "hash": "6700926d55b11458b2b0ff6b0692da0e"
+    },
+    {
+      "id": "handle:item::menu::AnvilUpdate::new",
+      "hash": "3f32eb758f7c3ce2de860a08ac9fbe4b"
+    },
+    {
+      "id": "handle:item::menu::CarriedAccess::get",
+      "hash": "8e362b193059168b6d2b7ee170fb4ce0"
+    },
+    {
+      "id": "handle:item::menu::CarriedAccess::set",
+      "hash": "a9b21af58214cea4f95f5de241b75249"
     },
     {
       "id": "handle:text::Text::literal",
@@ -261,6 +373,18 @@
     {
       "id": "handle:text::Text::with_style",
       "hash": "365c3121491e770a9b0f7bbd524dfee3"
+    },
+    {
+      "id": "hook:anvil_update",
+      "hash": "75683cb4cbc9ff9d55473aa1790cc56c"
+    },
+    {
+      "id": "hook:anvil_update.player",
+      "hash": "60dfe9d93406a97f9692f1cb408fec56"
+    },
+    {
+      "id": "hook:anvil_update.update",
+      "hash": "0248a40751dcd8892d9f6fe3015c1aa6"
     },
     {
       "id": "hook:client_information_updated",
@@ -285,6 +409,30 @@
     {
       "id": "hook:command.command",
       "hash": "d7a6e80725118454062c472c1fcac134"
+    },
+    {
+      "id": "hook:default_components_bound",
+      "hash": "14db45764c21eb34eb26813d7962e7ea"
+    },
+    {
+      "id": "hook:item_durability_cancel",
+      "hash": "236965df1ff213c3cffe0b2b87f30181"
+    },
+    {
+      "id": "hook:item_durability_cancel.player",
+      "hash": "9fddbcf64f705ad79a098e1720a9e8bf"
+    },
+    {
+      "id": "hook:item_durability_cancel.stack",
+      "hash": "a01b15244c4316299e8bf6a53f6f3bce"
+    },
+    {
+      "id": "hook:item_stacked_on_other",
+      "hash": "c179eb887a5be8778523ea292f829d59"
+    },
+    {
+      "id": "hook:item_stacked_on_other.event",
+      "hash": "1ccea4e77dd82bcccdf01ee5f321a9f6"
     },
     {
       "id": "hook:items",
@@ -351,6 +499,34 @@
       "hash": "c84d258cc9c7b1f9815c046b164b0966"
     },
     {
+      "id": "hook:right_click_block",
+      "hash": "75683cb4cbc9ff9d55473aa1790cc56c"
+    },
+    {
+      "id": "hook:right_click_block.cancellation_result",
+      "hash": "d49260772a5c6ae956fe090cdfeaa25d"
+    },
+    {
+      "id": "hook:right_click_block.click",
+      "hash": "35a379d73b404bfdd553663b201f58e5"
+    },
+    {
+      "id": "hook:right_click_block.use_item",
+      "hash": "e9be80839096d8be788d2b399030e76a"
+    },
+    {
+      "id": "hook:right_click_item",
+      "hash": "75683cb4cbc9ff9d55473aa1790cc56c"
+    },
+    {
+      "id": "hook:right_click_item.cancellation_result",
+      "hash": "701177b32a365714074277a2668aae4a"
+    },
+    {
+      "id": "hook:right_click_item.click",
+      "hash": "ae6222b15a47aa9aba155c951a8a503f"
+    },
+    {
       "id": "hook:run_mod_command",
       "hash": "17bd48c105d6bfb6937892ef6a46a655"
     },
@@ -367,6 +543,22 @@
       "hash": "e30aa44965a491318c947131d49fef3b"
     },
     {
+      "id": "hook:use_item",
+      "hash": "d99c2598c6070d5a418db804c08e4d5f"
+    },
+    {
+      "id": "hook:use_item.hand",
+      "hash": "d60466f62c2e1f0d01f897bf402ab216"
+    },
+    {
+      "id": "hook:use_item.player",
+      "hash": "7146642c44d34f137c1dcf94fae37bf9"
+    },
+    {
+      "id": "hook:use_item.stack",
+      "hash": "fb3bfa43d561c7f4469d1a63cce26e34"
+    },
+    {
       "id": "macro:horizon_mod",
       "hash": "dd5820eaf44c3c9cddcad4d85933fca4"
     },
@@ -375,12 +567,28 @@
       "hash": "766a19b4081109774da9e5f960fc3278"
     },
     {
+      "id": "method:Hooks::anvil_update",
+      "hash": "8a51ce726afd7f13f83f994bac913757"
+    },
+    {
       "id": "method:Hooks::client_information_updated",
       "hash": "87ebe552be94c505544b16385ff28059"
     },
     {
       "id": "method:Hooks::command",
       "hash": "977f43eff41505b552536a1cce740cc5"
+    },
+    {
+      "id": "method:Hooks::default_components_bound",
+      "hash": "35900ec282c3912b3e9f46b6386b42d4"
+    },
+    {
+      "id": "method:Hooks::item_durability_cancel",
+      "hash": "6132f9e1443d143931dbf2b39ba328d8"
+    },
+    {
+      "id": "method:Hooks::item_stacked_on_other",
+      "hash": "9dfaf4ec35d94a55fe3b7250b245bde1"
     },
     {
       "id": "method:Hooks::items",
@@ -403,6 +611,14 @@
       "hash": "48d1d564eb724c3ff66c412d10200483"
     },
     {
+      "id": "method:Hooks::right_click_block",
+      "hash": "4ebb228f0703d8ce7f6c63e1457623da"
+    },
+    {
+      "id": "method:Hooks::right_click_item",
+      "hash": "19a3324339b9580305fef407d3e03cde"
+    },
+    {
       "id": "method:Hooks::run_mod_command",
       "hash": "dce5940fab007a6e372afe12e5237139"
     },
@@ -413,6 +629,22 @@
     {
       "id": "method:item::item_stack::Component::id",
       "hash": "132586f5592abd99fc10ba106b753ce4"
+    },
+    {
+      "id": "method:item::menu::SlotView::item",
+      "hash": "5f1ff5232d5c58295c8d86880b7b7b43"
+    },
+    {
+      "id": "method:item::menu::SlotView::safe_insert",
+      "hash": "6c0dbf47535c968902796d9d2a69c7c9"
+    },
+    {
+      "id": "method:item::menu::SlotView::safe_take",
+      "hash": "2163ac916eec282fcc120494960d8fa8"
+    },
+    {
+      "id": "method:item::menu::SlotView::set",
+      "hash": "ac55736365612f2f4c93373c30509dd5"
     },
     {
       "id": "method:prelude::DisplaysServerHost::display",
@@ -433,6 +665,22 @@
     {
       "id": "method:prelude::EntitiesHost::level",
       "hash": "9a0c614cae197ac6e1fcca5410a3a62a",
+      "reached_from": [
+        "trait:ClientHost",
+        "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::ItemsClientHost::give_stack",
+      "hash": "5d75646d9e8fc5c12552efdb97465de1",
+      "reached_from": [
+        "trait:ClientHost"
+      ]
+    },
+    {
+      "id": "method:prelude::ItemsHost::item_default_component",
+      "hash": "aed4a428e9a3b6710dba37dc19dc502e",
       "reached_from": [
         "trait:ClientHost",
         "trait:Host",
@@ -463,6 +711,13 @@
       "reached_from": [
         "trait:ClientHost",
         "trait:Host",
+        "trait:ServerHost"
+      ]
+    },
+    {
+      "id": "method:prelude::MenusServerHost::menu",
+      "hash": "bf108a3cddf75ce37d3764486c788355",
+      "reached_from": [
         "trait:ServerHost"
       ]
     },
@@ -512,6 +767,10 @@
       "hash": "e68d8751e1a6de7ec8d17e3356bead2f"
     },
     {
+      "id": "part:menu",
+      "hash": "ffa293f3e64b4a685d6066e684cf0eeb"
+    },
+    {
       "id": "trait:ClientHost",
       "hash": "61a7d7c2aae004ff03e2ad1c845b864d"
     },
@@ -532,6 +791,10 @@
       "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
     },
     {
+      "id": "trait:LoopContext",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
       "id": "trait:Players",
       "hash": "f180869612de98e207238ace823c8407"
     },
@@ -544,12 +807,20 @@
       "hash": "f8ba799e9cfd0203819457c7e5fa8721"
     },
     {
+      "id": "trait:item::menu::SlotView",
+      "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
       "id": "trait:prelude::DisplaysServerHost",
       "hash": "f180869612de98e207238ace823c8407"
     },
     {
       "id": "trait:prelude::EntitiesHost",
       "hash": "e2cde1a0bfba965c2c15677b5bc613cc"
+    },
+    {
+      "id": "trait:prelude::ItemsClientHost",
+      "hash": "61a7d7c2aae004ff03e2ad1c845b864d"
     },
     {
       "id": "trait:prelude::ItemsHost",
@@ -570,6 +841,84 @@
     {
       "id": "trait:prelude::ServicesServerHost",
       "hash": "f180869612de98e207238ace823c8407"
+    },
+    {
+      "id": "type:AnvilUpdateEdits",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:AnvilUpdateEdits.material_cost",
+      "hash": "e48d669e8cae01765dae8c447497ef91"
+    },
+    {
+      "id": "type:AnvilUpdateEdits.output",
+      "hash": "b838019a060aa8788171cb5655dfa341"
+    },
+    {
+      "id": "type:AnvilUpdateEdits.xp_cost",
+      "hash": "e48d669e8cae01765dae8c447497ef91"
+    },
+    {
+      "id": "type:AnvilUpdateEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "full",
+      "fields_hash": "0ea270eaf820528c6c1777030621b363",
+      "fields": [
+        "player",
+        "player_entity_id",
+        "pos",
+        "update",
+        "cancelled"
+      ],
+      "built_at": "src/lib.rs:18"
+    },
+    {
+      "id": "type:AnvilUpdateEvent.player",
+      "hash": "c080d3cb03271759d7a85e89aa460257"
+    },
+    {
+      "id": "type:AnvilUpdateEvent.update",
+      "hash": "4b4b5d99a3899a398d910793e5f92a46"
+    },
+    {
+      "id": "type:AnvilUpdateInputs",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:AnvilUpdateInputs.left",
+      "hash": "da14b656ff70a71679963f56154808be"
+    },
+    {
+      "id": "type:AnvilUpdateInputs.material_cost",
+      "hash": "9b9305e32438fcc5b88377f9c8c0ee8b"
+    },
+    {
+      "id": "type:AnvilUpdateInputs.name",
+      "hash": "2c3bfb5627f7163810e76ec6011d66c3"
+    },
+    {
+      "id": "type:AnvilUpdateInputs.output",
+      "hash": "84289e1c99414678f4c760dbb6b6f601"
+    },
+    {
+      "id": "type:AnvilUpdateInputs.right",
+      "hash": "84289e1c99414678f4c760dbb6b6f601"
+    },
+    {
+      "id": "type:AnvilUpdateInputs.xp_cost",
+      "hash": "9b9305e32438fcc5b88377f9c8c0ee8b"
     },
     {
       "id": "type:ArmPose",
@@ -594,6 +943,29 @@
         "Eq",
         "PartialEq"
       ]
+    },
+    {
+      "id": "type:BlockClick",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "From<BlockClick<'a>>"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:BlockClick.hand",
+      "hash": "0679be889d181e5efde4162f3e741f9b"
+    },
+    {
+      "id": "type:BlockClick.player",
+      "hash": "2654eb104918f5f6f0fa045e7b186d8f"
+    },
+    {
+      "id": "type:BlockClick.stack",
+      "hash": "931d905972b253c60c532902d6280f88"
     },
     {
       "id": "type:BlockEntityError",
@@ -637,6 +1009,17 @@
       "built": "none"
     },
     {
+      "id": "type:BlockHit",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
       "id": "type:ChatVisibility",
       "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
       "impls": [
@@ -665,7 +1048,16 @@
     {
       "id": "type:ClientInformationUpdatedEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
-      "built": "none"
+      "built": "full",
+      "fields_hash": "b3af4b10625ed6196d80493d74109fc0",
+      "fields": [
+        "player",
+        "player_entity_id",
+        "name",
+        "old",
+        "new"
+      ],
+      "built_at": "src/lib.rs:18"
     },
     {
       "id": "type:ClientInformationUpdatedEvent.name",
@@ -730,6 +1122,16 @@
       "built": "none"
     },
     {
+      "id": "type:DefaultComponentsBoundEvent",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "built": "full",
+      "fields_hash": "0008593508c656c0b6dee5684eb64346",
+      "fields": [
+        "cause"
+      ],
+      "built_at": "src/lib.rs:18"
+    },
+    {
       "id": "type:DimensionKey",
       "hash": "4ea2ff897957788f427a70b5ebcd6910",
       "impls": [
@@ -770,6 +1172,25 @@
         "PartialEq"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:DragKind",
+      "hash": "4077ac73b5400dc404b10f1775712235",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:DragKind.Clone",
+      "hash": "e23813bd5c3784be057db4e1418b8189"
+    },
+    {
+      "id": "type:DragKind.Split",
+      "hash": "e23813bd5c3784be057db4e1418b8189"
     },
     {
       "id": "type:EntityRef",
@@ -818,6 +1239,18 @@
       "hash": "9997461e1a633098ecbd8e2a04846172"
     },
     {
+      "id": "type:HostSide",
+      "hash": "636810fdf90216685bf68f720004453e"
+    },
+    {
+      "id": "type:HostSide.Client",
+      "hash": "567a8b2e9a6aee189a45d7d20b2f4f8d"
+    },
+    {
+      "id": "type:HostSide.Server",
+      "hash": "e6c4150550361365a2cfcc3d00774420"
+    },
+    {
       "id": "type:Identifier",
       "hash": "4ea2ff897957788f427a70b5ebcd6910",
       "impls": [
@@ -833,6 +1266,22 @@
         "TryFrom<String>"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:InteractionResult",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:InteractionResult.Fail",
+      "hash": "c480cb3063f5bd5bdcfd798853e87d3b"
     },
     {
       "id": "type:Item",
@@ -859,6 +1308,50 @@
       "hash": "aa2c7b8e6448ad81efceb017a3b3b2c7"
     },
     {
+      "id": "type:ItemClick",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "From<ItemClick<'a>>"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:ItemClick.hand",
+      "hash": "aa34532d4b4ada1b2eb23a444fac0b5b"
+    },
+    {
+      "id": "type:ItemClick.player",
+      "hash": "a257c4c8e3bca87cadff7a363e8f930a"
+    },
+    {
+      "id": "type:ItemClick.stack",
+      "hash": "247f49d88753b161f5ba1f5dfe4df249"
+    },
+    {
+      "id": "type:ItemDurabilityCancelEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "full",
+      "fields_hash": "2330a1a7c95d0c0dceb3ab150d4dc605",
+      "fields": [
+        "player",
+        "stack",
+        "amount",
+        "cancelled"
+      ],
+      "built_at": "src/lib.rs:19"
+    },
+    {
+      "id": "type:ItemDurabilityCancelEvent.player",
+      "hash": "d49f1260953cdefae871728d86e6a2c2"
+    },
+    {
+      "id": "type:ItemDurabilityCancelEvent.stack",
+      "hash": "b5c2e122dcc16a72e434e992802587a5"
+    },
+    {
       "id": "type:ItemKey",
       "hash": "4ea2ff897957788f427a70b5ebcd6910",
       "impls": [
@@ -872,6 +1365,21 @@
       "built": "none"
     },
     {
+      "id": "type:ItemStackedOnOtherEvent",
+      "hash": "07bf73e929bbcd4f3da52b11c52daf12",
+      "built": "full",
+      "fields_hash": "292d0536716b37a09f71a0e36cb99d93",
+      "fields": [
+        "event",
+        "cancelled"
+      ],
+      "built_at": "src/lib.rs:19"
+    },
+    {
+      "id": "type:ItemStackedOnOtherEvent.event",
+      "hash": "20367e96a8c3774c6992eedb67647e4f"
+    },
+    {
       "id": "type:ItemsEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
       "built": "none"
@@ -879,6 +1387,32 @@
     {
       "id": "type:ItemsEvent.items",
       "hash": "e6d07c68fb2fb50c86352ec5829a60d2"
+    },
+    {
+      "id": "type:LevelDimension",
+      "hash": "7d76d028dda0a77f63e817d2db701c44",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:LevelKey",
+      "hash": "4ea2ff897957788f427a70b5ebcd6910",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Display",
+        "Eq",
+        "Hash",
+        "PartialEq",
+        "TryFrom<String>"
+      ],
+      "built": "none"
     },
     {
       "id": "type:LevelRef",
@@ -907,6 +1441,10 @@
       "built": "none"
     },
     {
+      "id": "type:LifecycleContext.tick",
+      "hash": "9758176299569422825235064cd97913"
+    },
+    {
       "id": "type:LivingRef",
       "hash": "4ea2ff897957788f427a70b5ebcd6910",
       "impls": [
@@ -920,6 +1458,17 @@
       "built": "none"
     },
     {
+      "id": "type:LogicalSide",
+      "hash": "cd1949c8fd11f89c4363ae31352fbe8f",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "id": "type:MainHand",
       "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
       "impls": [
@@ -931,9 +1480,32 @@
       ]
     },
     {
+      "id": "type:MenuClick",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:MenuClick.Clone",
+      "hash": "05ce3134fb87ca086f599bb00e82b109"
+    },
+    {
       "id": "type:MenuClickedEvent",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "built": "none"
+      "built": "full",
+      "fields_hash": "c3c5f22a982af8a3c8544ca148150e55",
+      "fields": [
+        "uuid",
+        "window",
+        "slot",
+        "button",
+        "mode"
+      ],
+      "built_at": "src/lib.rs:21"
     },
     {
       "id": "type:MenuClickedEvent.button",
@@ -958,7 +1530,13 @@
     {
       "id": "type:MenuClosedEvent",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
-      "built": "none"
+      "built": "full",
+      "fields_hash": "03aa946e2a4e0301ffe542efc100ecbd",
+      "fields": [
+        "uuid",
+        "window"
+      ],
+      "built_at": "src/lib.rs:21"
     },
     {
       "id": "type:MenuClosedEvent.uuid",
@@ -981,6 +1559,20 @@
       ]
     },
     {
+      "id": "type:MenuRef",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "Fields",
+        "Hash",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
       "id": "type:MenuReplace",
       "hash": "03019180dd518eb5f07da28331d60706",
       "impls": [
@@ -998,7 +1590,13 @@
     {
       "id": "type:ModifyDefaultComponentsEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
-      "built": "none"
+      "built": "full",
+      "fields_hash": "397cebe58f6805b0d2c5eee298ba3b8b",
+      "fields": [
+        "item",
+        "components"
+      ],
+      "built_at": "src/lib.rs:21"
     },
     {
       "id": "type:ModifyDefaultComponentsEvent.components",
@@ -1007,6 +1605,17 @@
     {
       "id": "type:ModifyDefaultComponentsEvent.item",
       "hash": "660a30729b181d90fe26ed6359b8f020"
+    },
+    {
+      "id": "type:MouseButton",
+      "hash": "6fbe2d8170993ab167be9b413f20e2b9",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
     },
     {
       "id": "type:ParticleStatus",
@@ -1030,6 +1639,18 @@
         "Ord",
         "PartialEq",
         "PartialOrd"
+      ]
+    },
+    {
+      "id": "type:PlayerDataRefusal",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Eq",
+        "From<item::item_stack::StackWriteError>",
+        "PartialEq",
+        "backend::NoBackend"
       ]
     },
     {
@@ -1058,7 +1679,12 @@
     {
       "id": "type:RegisterCommandsEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
-      "built": "none"
+      "built": "full",
+      "fields_hash": "9fd3e454e0a263dfdc4a5f3b04b796f1",
+      "fields": [
+        "commands"
+      ],
+      "built_at": "src/lib.rs:21"
     },
     {
       "id": "type:RegisterCommandsEvent.commands",
@@ -1084,9 +1710,62 @@
       ]
     },
     {
+      "id": "type:RightClickBlockEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "full",
+      "fields_hash": "38483bdbccb74eaf7c3a12734c52e458",
+      "fields": [
+        "click",
+        "use_block",
+        "use_item",
+        "cancellation_result",
+        "cancelled"
+      ],
+      "built_at": "src/lib.rs:19"
+    },
+    {
+      "id": "type:RightClickBlockEvent.cancellation_result",
+      "hash": "8df48687216b50cf31451a97e5105c68"
+    },
+    {
+      "id": "type:RightClickBlockEvent.click",
+      "hash": "306793d86eed873631ecc934d5e84271"
+    },
+    {
+      "id": "type:RightClickBlockEvent.use_item",
+      "hash": "37c53323d0d438e2566c51bf0c107241"
+    },
+    {
+      "id": "type:RightClickItemEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "full",
+      "fields_hash": "6761985a5e4a007d826700450f70e25f",
+      "fields": [
+        "click",
+        "cancellation_result",
+        "cancelled"
+      ],
+      "built_at": "src/lib.rs:20"
+    },
+    {
+      "id": "type:RightClickItemEvent.cancellation_result",
+      "hash": "9f8111c7a8ebacae2a097bc6adb39a5f"
+    },
+    {
+      "id": "type:RightClickItemEvent.click",
+      "hash": "d8bc2b0b3de021675b42d0dab6b37db9"
+    },
+    {
       "id": "type:RunModCommandEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
-      "built": "none"
+      "built": "full",
+      "fields_hash": "b41ad8feb47dd965a12b403ad3eb03f4",
+      "fields": [
+        "source",
+        "command",
+        "cancelled"
+      ],
+      "built_at": "src/lib.rs:22"
     },
     {
       "id": "type:RunModCommandEvent.command",
@@ -1099,11 +1778,57 @@
     {
       "id": "type:ServerTickEvent",
       "hash": "b85c928b116ba7e2e6348f4381fa8060",
-      "built": "none"
+      "built": "full",
+      "fields_hash": "6ccd4b118c130a6a5acd4f6157e94068",
+      "fields": [
+        "context",
+        "phase"
+      ],
+      "built_at": "src/lib.rs:22"
     },
     {
       "id": "type:ServerTickPhase",
       "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:StackedOnOther",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "none"
+    },
+    {
+      "id": "type:StackedOnOther.cancellation_result",
+      "hash": "c891529dd97bb362df9ffe36cee01739"
+    },
+    {
+      "id": "type:StackedOnOther.carried",
+      "hash": "35b747fba85074b30c3907e90f14dc42"
+    },
+    {
+      "id": "type:StackedOnOther.clicked",
+      "hash": "34eaf611bf6cf2bf369a69742e806033"
+    },
+    {
+      "id": "type:StackedOnOther.player",
+      "hash": "c094b5f0fe083676396b8f868a477e0d"
+    },
+    {
+      "id": "type:StackedOnOther.primary",
+      "hash": "c891529dd97bb362df9ffe36cee01739"
+    },
+    {
+      "id": "type:StackedOnOther.slot",
+      "hash": "5b6d7e88c43450f750b778e7fed809a2"
+    },
+    {
+      "id": "type:SwapWith",
+      "hash": "61e9163d5b711e20850063e6ca757fb0",
       "impls": [
         "Clone",
         "Copy",
@@ -1130,6 +1855,17 @@
       "hash": "76775c2b2e431054c256bc6a1f0158f1"
     },
     {
+      "id": "type:TagsUpdateCause",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
       "id": "type:TickId",
       "hash": "4ea2ff897957788f427a70b5ebcd6910",
       "impls": [
@@ -1140,6 +1876,43 @@
         "PartialEq"
       ],
       "built": "none"
+    },
+    {
+      "id": "type:TriState",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Default",
+        "Eq",
+        "PartialEq"
+      ]
+    },
+    {
+      "id": "type:TriState.Default",
+      "hash": "84c4f790eef2549843925b6d03b6a367"
+    },
+    {
+      "id": "type:TriState.False",
+      "hash": "84c4f790eef2549843925b6d03b6a367"
+    },
+    {
+      "id": "type:UseItemEvent",
+      "hash": "b85c928b116ba7e2e6348f4381fa8060",
+      "built": "none"
+    },
+    {
+      "id": "type:UseItemEvent.hand",
+      "hash": "d66397d3f6ef42da0c54c275d6c7eba8"
+    },
+    {
+      "id": "type:UseItemEvent.player",
+      "hash": "111f8577cb01c5e9cf6ff11f5c05baa6"
+    },
+    {
+      "id": "type:UseItemEvent.stack",
+      "hash": "9dc2be8a11ec99009c02407cf17162d5"
     },
     {
       "id": "type:WorldEpoch",
@@ -1241,6 +2014,20 @@
       "built": "none"
     },
     {
+      "id": "type:item::item_stack::CreativeGiveError",
+      "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Display",
+        "Eq",
+        "Error",
+        "From<item::item_stack::StackWriteError>",
+        "PartialEq",
+        "backend::NoBackend"
+      ]
+    },
+    {
       "id": "type:item::item_stack::ItemStack",
       "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
       "impls": [
@@ -1279,6 +2066,10 @@
       "built": "none"
     },
     {
+      "id": "type:item::item_stack::StackSplit.taken",
+      "hash": "63e03db76dbbc51ba09b27068561a91e"
+    },
+    {
       "id": "type:item::item_stack::StackWriteError",
       "hash": "6fa6b9ef5c0ec4cda16800c710d41145",
       "impls": [
@@ -1293,6 +2084,91 @@
     {
       "id": "type:item::item_stack::StackWriteError.Text",
       "hash": "89eda1022e31f4e943feb294515a9bdf"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate.left",
+      "hash": "e67fa78babc5db614391d1cb7f3a2413"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate.material_cost",
+      "hash": "f03e9e2a4930e8e6f39b5e6866b41d62"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate.name",
+      "hash": "05a3cdbb6392d93c28fffc59dfaced64"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate.output",
+      "hash": "c69dd5e9febbe786f0468ee7125d7ab6"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate.right",
+      "hash": "c69dd5e9febbe786f0468ee7125d7ab6"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate.vanilla",
+      "hash": "3fbd308c6c2523193246dbc48cca93c7"
+    },
+    {
+      "id": "type:item::menu::AnvilUpdate.xp_cost",
+      "hash": "f03e9e2a4930e8e6f39b5e6866b41d62"
+    },
+    {
+      "id": "type:item::menu::AnvilVanilla",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:item::menu::AnvilVanilla.material_cost",
+      "hash": "665f8f30c2d15a7405505579caf66c03"
+    },
+    {
+      "id": "type:item::menu::AnvilVanilla.output",
+      "hash": "300da7c260840cc6e9c95f38ffb97f3c"
+    },
+    {
+      "id": "type:item::menu::AnvilVanilla.xp_cost",
+      "hash": "665f8f30c2d15a7405505579caf66c03"
+    },
+    {
+      "id": "type:item::menu::CarriedAccess",
+      "hash": "80c32c9017b048f395e0047e373cd21b",
+      "built": "none"
+    },
+    {
+      "id": "type:item::stations::AnvilResult",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "impls": [
+        "Clone",
+        "Debug",
+        "Default",
+        "PartialEq"
+      ],
+      "built": "none"
+    },
+    {
+      "id": "type:item::stations::AnvilResult.result",
+      "hash": "fdd606d932b6163897053f6d8457f120"
+    },
+    {
+      "id": "type:profiling::Guard",
+      "hash": "af9ca6ca069faa7a811f2bd91230fdc1",
+      "built": "none"
     },
     {
       "id": "type:runtime::Flow",

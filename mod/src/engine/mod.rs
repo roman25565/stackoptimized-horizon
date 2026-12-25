@@ -10,11 +10,9 @@
 //!
 //! * a size never goes above 99 (what a vanilla client can show and the old
 //!   plugin allowed);
-//! * items that break when stacked are never raised: anything with durability
-//!   (`minecraft:max_damage`, the engine rejects it), filled buckets (emptying
-//!   one replaces the whole held stack with a single bucket), bundles (inserting
-//!   into a stack of bundles fills every bundle in it) and enchanted books (the
-//!   anvil consumes the whole stack);
+//! * the game takes a filled bucket, a bundle, a tool or an enchanted book for
+//!   the only one in its slot; `crate::guard` keeps a stack of them whole.
+//!   Create's packages are never raised;
 //! * a size is never lowered, below vanilla's or below a size this mod applied
 //!   before (kept in `config/stackoptimized-applied.json`), unless the admin
 //!   sets `allow_lowering = true`: containers trim a stack to the item's limit
@@ -32,6 +30,9 @@ pub const STACK_SIZE: &str = "minecraft:max_stack_size";
 pub const MAX_DAMAGE: &str = "minecraft:max_damage";
 /// The largest size the mod sets (vanilla's `ExtraCodecs.intRange(1, 99)`).
 pub const MAX_SIZE: i64 = 99;
+/// `all_items` when the config doesn't say. Both sides use it: a player's game without a config
+/// of its own has the server's sizes, so nothing jumps about in their inventory.
+pub const ALL_ITEMS: i64 = 64;
 pub const CONFIG_FILE: &str = "stackoptimized.toml";
 pub const LEDGER_FILE: &str = "stackoptimized-applied.json";
 pub const DEFAULT_CONFIG: &str = tables::CONFIG;
@@ -39,7 +40,7 @@ const LOG: &str = "[StackOptimized]";
 /// Horizon's logger keeps only targets starting with `horizon` (plus errors).
 const TARGET: &str = "horizon::stackoptimized";
 
-const COLORS: [&str; 16] = [
+pub const COLORS: [&str; 16] = [
     "white",
     "orange",
     "magenta",
@@ -140,20 +141,17 @@ impl Group {
     }
 }
 
-/// Why an item may not be raised above its vanilla size, if it may not.
-pub fn blocked(item: &str, components: &Map<String, Value>) -> Option<&'static str> {
-    if components.contains_key(MAX_DAMAGE) {
-        return Some("has durability: the engine refuses stackable damageable items");
+/// Why an item may not be raised above its vanilla size, if it may not. `durability`: whether
+/// the config lets tools, weapons and armor stack.
+pub fn blocked(item: &str, components: &Map<String, Value>, durability: bool) -> Option<&'static str> {
+    if components.contains_key(MAX_DAMAGE) && !durability {
+        return Some("has durability: durability_items = false in the config");
     }
-    let path = item.strip_prefix("minecraft:").unwrap_or(item);
-    if path.ends_with("_bucket") {
-        return Some("filled bucket: emptying it replaces the whole stack with one bucket");
-    }
-    if path == "bundle" || path.ends_with("_bundle") {
-        return Some("bundle: putting items into a stack of bundles fills every bundle");
-    }
-    if path == "enchanted_book" {
-        return Some("enchanted book: the anvil consumes the whole stack of books");
+    // Create's packages: its machines take a slot of them for one package.
+    if item.strip_prefix("create:").is_some_and(|p| {
+        p.starts_with("cardboard_package_") || (p.starts_with("rare_") && p.ends_with("_package"))
+    }) {
+        return Some("a Create package with items inside: its machines take a stack for one package");
     }
     None
 }
@@ -172,6 +170,11 @@ pub fn normalize_item(name: &str) -> String {
 pub struct Rules {
     pub print_table: bool,
     pub allow_lowering: bool,
+    /// The size of every item without a size of its own or of its group; None: vanilla's.
+    pub all: Option<i64>,
+    /// Whether tools, weapons and armor may stack. Off: the game itself refuses such items, so
+    /// the smithing table makes no netherite tools and `/give` gives no tools.
+    pub durability: bool,
     pub groups: BTreeMap<Group, i64>,
     pub items: BTreeMap<String, i64>,
     /// Problems found while reading the config, to log once.
@@ -202,7 +205,8 @@ impl Rules {
     /// ledger still keeps sizes from shrinking), with the error as a warning.
     pub fn parse(text: &str) -> Rules {
         let mut rules = Rules {
-            print_table: true,
+            print_table: false,
+            all: Some(ALL_ITEMS),
             ..Rules::default()
         };
         let table: toml::Table = match text.parse() {
@@ -211,12 +215,21 @@ impl Rules {
                 rules.warnings.push(format!(
                     "config is not valid TOML, no stack size is changed: {e}"
                 ));
+                rules.all = None;
                 return rules;
             }
         };
         if let Some(settings) = table.get("settings").and_then(|v| v.as_table()) {
             for (key, value) in settings {
+                if key == "all_items" {
+                    match parse_size(value) {
+                        Ok(size) => rules.all = size,
+                        Err(e) => rules.warnings.push(format!("settings.all_items: {e}, {ALL_ITEMS} used")),
+                    }
+                    continue;
+                }
                 match (key.as_str(), value.as_bool()) {
+                    ("durability_items", Some(b)) => rules.durability = b,
                     ("print_table", Some(b)) => rules.print_table = b,
                     ("allow_lowering", Some(b)) => rules.allow_lowering = b,
                     _ => rules
@@ -264,7 +277,7 @@ impl Rules {
         rules
     }
 
-    /// The size the config asks for: the item's own entry, else its group's.
+    /// The size the config asks for: the item's own entry, else its group's, else everything's.
     pub fn wanted(&self, item: &str) -> Option<i64> {
         self.items.get(item).copied().or_else(|| {
             Group::ALL
@@ -272,6 +285,14 @@ impl Rules {
                 .find(|g| g.contains(item))
                 .and_then(|g| self.groups.get(g).copied())
         })
+        .or(self.all)
+    }
+}
+
+impl Rules {
+    /// Whether the config names the item or its group.
+    fn has_own(&self, item: &str) -> bool {
+        self.items.contains_key(item) || self.groups.keys().any(|g| g.contains(item))
     }
 }
 
@@ -283,6 +304,14 @@ pub struct Decision {
     pub remember: Option<i64>,
     /// Why the config's wish was not followed, if it was not.
     pub note: Option<String>,
+}
+
+/// The size the game gives the item: its component, or 1 for a mod's tool declared without one.
+fn vanilla_size(components: &Map<String, Value>) -> Option<i64> {
+    match components.get(STACK_SIZE) {
+        Some(size) => size.as_i64(),
+        None => components.contains_key(MAX_DAMAGE).then_some(1),
+    }
 }
 
 /// What to do with `item`, whose default components are `components`, given
@@ -298,9 +327,7 @@ pub fn decide(
         remember: None,
         note: None,
     };
-    // Items' reports carry a size for every item; without one we can't tell
-    // raising from lowering, so leave it alone.
-    let Some(vanilla) = components.get(STACK_SIZE).and_then(Value::as_i64) else {
+    let Some(vanilla) = vanilla_size(components) else {
         return unchanged;
     };
     let wanted = rules.wanted(item);
@@ -309,8 +336,12 @@ pub fn decide(
     }
     let mut note = None;
     let mut target = wanted.unwrap_or(vanilla);
+    // `all_items` raises: an item vanilla stacks higher keeps its size.
+    if !rules.has_own(item) {
+        target = target.max(vanilla);
+    }
     if target > vanilla
-        && let Some(why) = blocked(item, components)
+        && let Some(why) = blocked(item, components, rules.durability)
     {
         note = Some(format!("{target} refused, {why}"));
         target = vanilla;
@@ -324,10 +355,6 @@ pub fn decide(
             ));
             target = floor;
         }
-    }
-    // Never stack an item with durability, whatever the ledger says.
-    if components.contains_key(MAX_DAMAGE) {
-        target = vanilla;
     }
     let target = target.clamp(1, MAX_SIZE.max(vanilla));
     Decision {
@@ -444,7 +471,7 @@ impl StackOptimized {
         {
             ledger.remember(item, size);
         }
-        if let Some(vanilla) = components.get(STACK_SIZE).and_then(Value::as_i64)
+        if let Some(vanilla) = vanilla_size(components)
             && let Ok(mut seen) = self.seen.lock()
         {
             seen.insert(
@@ -524,5 +551,53 @@ mod i18n_table {
         assert_eq!(tr(Uk, "minecraft:stone: now 64, after a server restart 99"), "minecraft:stone: зараз 64, після перезапуску сервера 99");
         assert_eq!(tr(Ru, "Now: vanilla"), "Сейчас: ванильный");
         assert_eq!(tr(Uk, "Beds: after a server restart 16"), "Ліжка: після перезапуску сервера 16");
+    }
+}
+
+#[cfg(test)]
+mod sizes {
+    use super::*;
+
+    fn size(config: &str, item: &str, vanilla: Option<i64>, wears: bool) -> Option<i64> {
+        let mut c = Map::new();
+        if let Some(n) = vanilla {
+            c.insert(STACK_SIZE.into(), n.into());
+        }
+        if wears {
+            c.insert(MAX_DAMAGE.into(), 100.into());
+        }
+        decide(&Rules::parse(config), item, &c, None).set
+    }
+
+    #[test]
+    fn everything_stacks_without_a_config() {
+        for config in ["", DEFAULT_CONFIG, "[groups]\npotions = \"default\"\n"] {
+            assert!(Rules::parse(config).warnings.is_empty());
+            for (item, vanilla, wears) in [
+                ("minecraft:potion", Some(1), false),
+                ("minecraft:ender_pearl", Some(16), false),
+                ("minecraft:lava_bucket", Some(1), false),
+                ("minecraft:enchanted_book", Some(1), false),
+            ] {
+                assert_eq!(size(config, item, vanilla, wears), Some(64), "{item}");
+            }
+            assert_eq!(size(config, "minecraft:stone", Some(64), false), None);
+            assert_eq!(size(config, "minecraft:diamond_sword", Some(1), true), None);
+            assert_eq!(size(config, "other:coin", Some(99), false), None);
+            assert_eq!(size(config, "create:cardboard_package_12x12", Some(1), false), None);
+            assert_eq!(size(config, "create:rare_simi_package", Some(1), false), None);
+        }
+    }
+
+    #[test]
+    fn the_config_can_say_otherwise() {
+        assert_eq!(size("[settings]\nall_items = \"default\"", "minecraft:potion", Some(1), false), None);
+        assert_eq!(size("[settings]\ndurability_items = true", "minecraft:bow", Some(1), true), Some(64));
+        assert_eq!(size("[settings]\ndurability_items = true", "create:copper_diving_boots", None, true), Some(64));
+        assert_eq!(size("[groups]\npotions = 16", "minecraft:potion", Some(1), false), Some(16));
+        assert_eq!(size("[items]\nender_pearl = 16", "minecraft:ender_pearl", Some(16), false), None);
+        assert_eq!(size("not toml", "minecraft:potion", Some(1), false), None);
+        let rules = Rules::parse("[settings]\nall_items = 32\ndurability_items = true\n[groups]\nbeds = 8");
+        assert_eq!(Rules::parse(&rules.to_toml()), rules);
     }
 }

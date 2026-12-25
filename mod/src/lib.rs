@@ -6,6 +6,7 @@
 //! The mod runs on both sides: the clients need the same sizes to show and move stacks right.
 
 mod engine;
+mod guard;
 
 use engine::{
     TR,
@@ -14,7 +15,9 @@ use engine::{
 };
 use mod_api::text::TextStyle;
 use mod_api::{
-    ClientInformationUpdatedEvent, Command, CommandSource, DataLoadContext, Hand, Hooks, ItemStack,
+    AnvilUpdateEvent, ClientInformationUpdatedEvent, Command, CommandSource, DataLoadContext, DefaultComponentsBoundEvent, Flow, Hand, Hooks, HostSide,
+    InteractionResult, ItemDurabilityCancelEvent, ItemStackedOnOtherEvent, LoopContext, RightClickBlockEvent,
+    RightClickItemEvent, TriState, ItemStack,
     MenuClickedEvent, MenuClosedEvent, MenuReplace, ModifyDefaultComponentsEvent, RegisterCommandsEvent,
     RunModCommandEvent, ServerHost, ServerTickEvent, Text,
 };
@@ -107,6 +110,19 @@ fn inventory_slot(size: usize, slot: i32) -> Option<usize> {
     }
 }
 
+fn no_room(host: &mut dyn ServerHost, uuid: u128) {
+    let line = TR.tr(i18n::lang_of(uuid), "Free an inventory slot: this item is used one at a time");
+    if let Some(p) = host.player(uuid) {
+        let _ = p.action_bar(host, styled(&line, "yellow"));
+    }
+}
+
+/// Items split before a click on a block; every other one is split before its use in the air,
+/// which comes after the block's.
+fn acts_on_blocks(id: &str) -> bool {
+    id == "minecraft:powder_snow_bucket" || (id.starts_with("create:") && !id.ends_with("_bucket"))
+}
+
 #[derive(Default)]
 struct StackOptimized;
 
@@ -178,8 +194,59 @@ impl Hooks for StackOptimized {
         mod_api::Flow::Cancel
     }
 
-    /// Each tick: one atomic load while no menu is asked for.
+    fn default_components_bound(&self, host: HostSide, _: &mut DefaultComponentsBoundEvent) {
+        match host {
+            HostSide::Server(host) => guard::learn_bundles(&*host),
+            HostSide::Client(host) => guard::learn_bundles(&*host),
+        }
+    }
+
+    /// After every gate (AuthMe, the perks): a refused use must not touch the stack.
+    #[listener(priority = -100)]
+    fn right_click_item(&self, host: HostSide, event: &mut RightClickItemEvent<'_>) -> Flow {
+        let HostSide::Server(host) = host else { return Flow::Continue };
+        if guard::before_use(host, event.click.player, event.click.hand, event.click.stack) == guard::Use::Go {
+            return Flow::Continue;
+        }
+        no_room(host, event.click.player);
+        *event.cancellation_result = InteractionResult::Fail;
+        Flow::Cancel
+    }
+
+    /// A powder snow bucket and Create's tools act on the block clicked.
+    #[listener(priority = -100)]
+    fn right_click_block(&self, host: HostSide, event: &mut RightClickBlockEvent<'_>) -> Flow {
+        let HostSide::Server(host) = host else { return Flow::Continue };
+        let Some(stack) = event.click.stack else { return Flow::Continue };
+        if stack.count() < 2 || !acts_on_blocks(&stack.item().id(&*host).to_string()) {
+            return Flow::Continue;
+        }
+        if guard::before_use(host, event.click.player, event.click.hand, stack) == guard::Use::NoRoom {
+            no_room(host, event.click.player);
+            *event.use_item = TriState::False;
+        }
+        Flow::Continue
+    }
+
+    fn item_durability_cancel(&self, _: &mut dyn ServerHost, event: &mut ItemDurabilityCancelEvent<'_>) -> Flow {
+        if let Some(uuid) = event.player {
+            guard::wearing(uuid, event.stack);
+        }
+        Flow::Continue
+    }
+
+    fn item_stacked_on_other(&self, _: &dyn LoopContext, event: &mut ItemStackedOnOtherEvent<'_, '_>) -> Flow {
+        guard::bundle_click(event.event)
+    }
+
+    fn anvil_update(&self, _: HostSide, event: &mut AnvilUpdateEvent<'_>) -> Flow {
+        guard::anvil(event.update);
+        Flow::Continue
+    }
+
+    /// Each tick: two atomic loads while no menu is asked for and no stack was used.
     fn server_tick(&self, host: &mut dyn ServerHost, _event: &mut ServerTickEvent<'_>) {
+        guard::tick(host);
         if !ACTIVE.load(Relaxed) {
             return;
         }
